@@ -1,0 +1,28 @@
+bundle:
+  name: bank_dabs
+
+include:
+  - resources/*.yml
+
+variables:
+  db:
+    description: cbsBank catalog name
+
+  table:
+    default: customers
+
+  src_schema:
+    default: pro
+
+  pub_schema:
+    default: pub
+
+targets:
+  bank_a:
+    default: true
+    variables:
+      db: cbs
+
+  bank_b:
+    variables:
+      db: dbs

@@ -1,0 +1,26 @@
+resources:
+  jobs:
+    job_customers:
+      name: ${bundle.target}_job_customers
+      tasks:
+        - task_key: go_now
+          condition_task:
+            op: EQUAL_TO
+            left: "1"
+            right: "1"
+        - task_key: customers_load
+          depends_on:
+            - task_key: go_now
+              outcome: "true"
+          notebook_task:
+            notebook_path: /Workspace/Users/phaneendra2002@gmail.com/reads/load_customers
+            base_parameters:
+              db: cbs
+              table: customers
+              src_schema: pro
+              pub_schema: pub
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/phaneendra2002@gmail.com
